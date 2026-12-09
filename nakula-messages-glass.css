@@ -1,0 +1,87 @@
+/* iOS Liquid Glass Messages, ported from Ammar Phone.
+   Only active inside a Nakula Messages conversation. */
+#phone.in-app.harley-au-mode.nakula-modern-messages{--ng-base:#fff;--ng-text:#17171a;--ng-muted:#77777f;--ng-fill:rgba(246,246,249,.83);--ng-rim:rgba(80,80,90,.14);--ng-highlight:rgba(255,255,255,.8);--ng-incoming:#e9e9eb;--ng-blue:#007aff}
+#phone.in-app.harley-au-mode.nakula-modern-messages.dark-ui{--ng-base:#000;--ng-text:#f7f7f8;--ng-muted:#96969e;--ng-fill:rgba(34,34,36,.78);--ng-rim:rgba(255,255,255,.17);--ng-highlight:rgba(255,255,255,.09);--ng-incoming:#252527}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation{--ng-status:55px;--ng-header:104px;position:absolute;padding-top:0!important;background:var(--ng-base)!important;color:var(--ng-text)}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation #app-header{
+ position:absolute;inset:var(--ng-status) 0 auto;height:var(--ng-header);min-height:var(--ng-header);box-sizing:border-box;
+ padding:4px 18px 7px;display:grid;grid-template-columns:1fr minmax(0,1.8fr) 1fr;align-items:start;
+ background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ color:var(--ng-text)!important;overflow:visible;pointer-events:none;transform:none!important;z-index:45;
+}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation #app-header::before{
+ content:"";position:absolute;inset:calc(-1 * var(--ng-status)) 0 auto;height:calc(var(--ng-status) + var(--ng-header) + 18px);z-index:-1;pointer-events:none;
+ background:linear-gradient(to bottom,rgba(255,255,255,.88),rgba(255,255,255,.62) 42%,rgba(255,255,255,.24) 76%,transparent)!important;
+ backdrop-filter:blur(15px) saturate(125%);-webkit-backdrop-filter:blur(15px) saturate(125%);
+ mask-image:linear-gradient(to bottom,#000 0%,#000 30%,#000c 59%,#0005 83%,transparent 100%);
+ -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 30%,#000c 59%,#0005 83%,transparent 100%);
+}
+#phone.in-app.harley-au-mode.nakula-modern-messages.dark-ui #app-screen.in-conversation #app-header::before{background:linear-gradient(to bottom,#000e,#0009 42%,#0004 76%,transparent)!important}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation #app-header::after{display:none!important}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-header :is(.harley-au-back,.plain-btn,.harley-au-head-name,.contact-name,.harley-au-head-actions>span,.nakula-glass-video),
+#phone.in-app.harley-au-mode.nakula-modern-messages :is(.harley-au-plus,.harley-au-textbox,.plus-btn){
+ background:var(--ng-fill)!important;color:var(--ng-text)!important;border:1px solid var(--ng-rim)!important;
+ box-shadow:inset 0 1px 1px var(--ng-highlight),0 2px 8px #00000012!important;backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);box-sizing:border-box;
+}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-header :is(.harley-au-back,.plain-btn){display:flex;align-items:center;justify-content:center;justify-self:start;gap:5px;height:43px;min-width:43px;padding:0 10px;border-radius:999px;pointer-events:auto;font-size:13px;line-height:1}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-header .harley-au-back>span:not(.nakula-glass-count){display:none}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-header .nakula-glass-count:not([hidden]){display:block;background:#222;color:white;border-radius:999px;padding:3px 7px;min-width:22px;font-size:12px;font-weight:600;text-align:center}
+#phone.in-app.harley-au-mode.nakula-modern-messages.dark-ui #app-header .nakula-glass-count:not([hidden]){background:#f5f5f7;color:#17171a}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-header :is(.harley-au-head,.convo-head){display:flex;flex-direction:column;align-items:center;justify-content:start;min-width:0;gap:0;padding:0}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-header :is(.harley-au-head-avatar,.mini-avatar){position:relative;width:59px;height:59px;flex:none;z-index:1;border-radius:50%;overflow:hidden;font-size:26px;font-weight:600;color:white}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-header :is(.harley-au-head-name,.contact-name){max-width:100%;display:flex;align-items:center;gap:3px;padding:7px 11px 5px;border-radius:999px;margin-top:-4px;font-size:15px;font-weight:650;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-header .harley-au-chevron{opacity:.55}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-header .harley-au-head-actions{justify-self:end;display:flex;gap:0}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-header .harley-au-head-actions>span+span{display:none}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-header :is(.harley-au-head-actions>span,.nakula-glass-video){display:grid;place-items:center;width:43px;height:43px;border-radius:50%;justify-self:end}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-header :is(.harley-au-head-actions,.nakula-glass-video) svg{width:23px;height:23px}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation #app-content{flex:1 1 0%;min-height:0;padding:0!important;margin:0;overflow:hidden!important;background:transparent!important}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation :is(.conversation,.convo-scroll){background:transparent!important;color:var(--ng-text)}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-scroll{padding:calc(var(--ng-status) + var(--ng-header) + 9px) 19px 15px;scroll-padding-top:calc(var(--ng-status) + var(--ng-header) + 9px);scrollbar-width:none}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-scroll::-webkit-scrollbar{display:none}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-scroll .bubble-row{margin:0;padding-bottom:7px}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-scroll .bubble-row+.bubble-row{margin-top:7px}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-scroll .bubble-row.chat-cluster-follow{margin-top:0}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-scroll .bubble-row.chat-cluster-has-next{padding-bottom:2px}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-scroll .bubble-row .bubble{
+ --ng-bubble:var(--ng-incoming);box-sizing:border-box;width:fit-content;max-width:87%;min-width:39px;min-height:40px;padding:10px 16px;border-radius:20px;
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:16.5px;font-weight:400;line-height:1.32;letter-spacing:-.012em;
+ background:var(--ng-bubble)!important;color:var(--ng-text)!important;position:relative;overflow:visible;box-shadow:none!important;border:0!important;
+}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-scroll .bubble-row.me .bubble{--ng-bubble:var(--ng-blue);color:#fff!important}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-scroll .bubble.nakula-glass-shaped{background:transparent!important;isolation:isolate}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-scroll .bubble.nakula-glass-shaped::before,
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-scroll .bubble.nakula-glass-shaped::after{display:none!important}
+#phone .nakula-glass-shape{display:none}
+#phone.in-app.harley-au-mode.nakula-modern-messages .nakula-glass-shaped>.nakula-glass-shape{display:block;position:absolute;inset:-1px auto auto -1px;z-index:-1;max-width:none;overflow:visible;pointer-events:none}
+#phone.in-app.harley-au-mode.nakula-modern-messages .nakula-glass-shape path{fill:var(--ng-bubble);stroke:none;stroke-linejoin:round}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-scroll .harley-au-dots{width:66px;min-height:39px;padding:10px 14px;gap:5px;align-items:center;justify-content:center}
+#phone.in-app.harley-au-mode.nakula-modern-messages .harley-au-dots i{width:7px;height:7px;flex:none;background:var(--ng-muted);animation:nakula-glass-dot-pulse 1.15s ease-in-out infinite}
+#phone.in-app.harley-au-mode.nakula-modern-messages .harley-au-dots i:nth-child(2){animation-delay:.15s}
+#phone.in-app.harley-au-mode.nakula-modern-messages .harley-au-dots i:nth-child(3){animation-delay:.3s}
+@keyframes nakula-glass-dot-pulse{0%,60%,100%{opacity:.4;transform:scale(.92)}30%{opacity:1;transform:scale(1.08)}}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .convo-foot{position:relative;display:flex;align-items:flex-end;gap:10px;box-sizing:border-box;padding:7px 19px 28px;min-height:0;flex:none;background:transparent!important;border:0!important}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .keyboard-visible .convo-foot{padding-bottom:10px}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation :is(.harley-au-plus,.plus-btn){width:41px;height:41px;flex:none;border-radius:50%;margin:0;display:grid;place-items:center}
+#phone.in-app.harley-au-mode.nakula-modern-messages .harley-au-plus svg{width:24px;height:24px}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .harley-au-textbox{flex:1;min-width:0;min-height:41px;padding-right:35px;border-radius:24px}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .harley-au-textbox .chat-input{min-height:39px;border:0!important;background:transparent!important;color:var(--ng-text)!important;font-size:14px;line-height:1.35;padding:10px 12px}
+#phone.in-app.harley-au-mode.nakula-modern-messages .harley-au-camera{display:none!important}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .harley-au-composer :is(.harley-au-mic,.send-btn){position:absolute;right:24px;bottom:33px;width:31px;height:31px;margin:0}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .keyboard-visible .harley-au-composer :is(.harley-au-mic,.send-btn){bottom:15px}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .harley-au-composer .send-btn{background:var(--ng-blue);color:white}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .harley-au-composer .send-btn:disabled{opacity:.65}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .au-visual-keyboard{box-sizing:border-box;height:auto;min-height:0;flex:none;padding:8px 6px 19px;gap:6px;background:#e5e5e9;border:1px solid #00000010;border-radius:26px 26px 0 0;box-shadow:inset 0 1px 1px #ffffff30}
+#phone.in-app.harley-au-mode.nakula-modern-messages.dark-ui #app-screen.in-conversation .au-visual-keyboard{background:#19191b;color:#fff;border-color:#ffffff22}
+#phone.in-app.harley-au-mode.nakula-modern-messages .nakula-glass-predictive{display:grid;grid-template-columns:repeat(3,1fr);height:25px;align-items:center;text-align:center;color:var(--ng-muted);font-size:14px;flex:none}
+#phone.in-app.harley-au-mode.nakula-modern-messages .nakula-glass-predictive span+span{border-left:1px solid var(--ng-rim)}
+#phone.in-app.harley-au-mode.nakula-modern-messages .au-visual-keyboard .au-key-row{display:flex;gap:5px;min-height:0;justify-content:center}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .au-visual-keyboard .au-key{font:400 19px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;height:clamp(30px,5.2dvh,42px);border-radius:7px;box-shadow:none;background:#fff;color:#171717}
+#phone.in-app.harley-au-mode.nakula-modern-messages.dark-ui #app-screen.in-conversation .au-visual-keyboard .au-key{background:#3c3c3e;color:#fff}
+#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .au-visual-keyboard .au-key.au-key-pressed{background:#8b8b92!important;color:white}
+#phone.in-app.harley-au-mode.nakula-modern-messages .au-visual-keyboard .au-keyboard-footer{height:25px;display:flex;align-items:center;justify-content:space-between;padding:0 21px;color:var(--ng-text)}
+#phone.in-app.harley-au-mode.nakula-modern-messages .au-keyboard-footer .nakula-key-emoji{font-size:23px;background:none;width:auto;height:auto;position:static}
+#phone.in-app.harley-au-mode.nakula-modern-messages .au-keyboard-footer svg{width:20px;height:20px}
+#phone.in-app.harley-au-mode.nakula-modern-messages .statusbar{color:var(--ng-text)!important}
+@media(max-height:650px){#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation{--ng-header:84px}#phone.in-app.harley-au-mode.nakula-modern-messages #app-header :is(.harley-au-head-avatar,.mini-avatar){width:45px;height:45px;font-size:21px}#phone.in-app.harley-au-mode.nakula-modern-messages #app-screen.in-conversation .au-visual-keyboard .au-key{height:29px}}
+@media(prefers-reduced-motion:reduce){#phone.in-app.harley-au-mode.nakula-modern-messages .harley-au-dots i{animation:none;opacity:.7}}
