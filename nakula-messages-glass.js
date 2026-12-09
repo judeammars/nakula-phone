@@ -43,7 +43,8 @@ function decorate(){
  }
  if(back){const count=back.querySelector(".nakula-glass-count"),badge=phone.querySelector(".harley-au-unread-badge");if(count){const value=Number(badge?.textContent)||0;count.textContent=String(value);count.hidden=value===0;}}
  const head=header.querySelector(".harley-au-head,.convo-head");
- if(head&&!header.querySelector(".harley-au-head-actions,.nakula-glass-video")){const span=document.createElement("span");span.className="nakula-glass-video";span.setAttribute("aria-hidden","true");span.innerHTML=video;header.append(span)}
+ if(head&&!header.querySelector(".harley-au-head-actions,.nakula-glass-video")){const slot=head.nextElementSibling,span=document.createElement("span");span.className="nakula-glass-video";span.setAttribute("aria-hidden","true");span.innerHTML=video;if(slot&&slot.tagName==="SPAN"&&!slot.textContent.trim())slot.replaceWith(span);else header.append(span)}
+ if(back?.classList.contains("plain-btn"))for(const node of Array.from(back.childNodes)){if(node.nodeType===3&&node.textContent.trim()==="Messages")node.remove()}
  const kb=content.querySelector(".au-visual-keyboard");
  if(kb&&!kb.querySelector(".nakula-glass-predictive")){const bar=document.createElement("div");bar.className="nakula-glass-predictive";bar.setAttribute("aria-hidden","true");bar.innerHTML="<span>I</span><span>The</span><span>I'm</span>";kb.prepend(bar);const footer=kb.querySelector(".au-keyboard-footer");if(footer)footer.innerHTML='<span class="nakula-key-emoji">☺</span>'+mic;}
  for(const el of content.querySelectorAll(".convo-scroll .bubble-row .bubble")){
